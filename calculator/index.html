@@ -16,8 +16,9 @@
   .lbl{font-size:12.5px;color:#333}
   .select{position:absolute;left:82px;width:203px;background:#fff;border-radius:4px;
           box-shadow:0 1px 3px rgba(0,0,0,.12);font-size:12.5px;color:#333;display:flex;align-items:center;padding:0 12px}
-  .select .chev{position:absolute;right:12px;top:50%;transform:translateY(-50%)}
-  .sel-lang{border:none}
+  .select .chev{position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none}
+  .native{position:absolute;left:0;top:0;width:100%;height:100%;border:none;background:transparent;
+          padding:0 30px 0 12px;font:inherit;color:inherit;appearance:none;-webkit-appearance:none;outline:none;cursor:pointer}
   .section{position:absolute;left:316px;font-size:15px;font-weight:600;color:#222;line-height:1}
 
   /* slider cards */
@@ -71,31 +72,32 @@
 <div class="txt" style="left:82px;top:176px;width:202px;text-align:center;font-size:18.5px;letter-spacing:-.4px;color:#222">
   <span style="font-weight:800">RESULTS</span><span style="font-weight:500">PREDICTOR</span>
 </div>
-<div class="txt" style="left:87px;top:199px;width:192px;text-align:center;font-size:9.5px;letter-spacing:.4px;color:#444">EMAIL CAMPAIGN</div>
+<div class="txt" id="tagline" style="left:87px;top:199px;width:192px;text-align:center;font-size:9.5px;letter-spacing:.4px;color:#444">EMAIL CAMPAIGN</div>
 
 <!-- settings card -->
 <div class="card" style="left:67px;top:312px;width:233px;height:318px"></div>
-<div class="select sel-lang" style="top:333px;height:32px;box-shadow:0 1px 3px rgba(0,0,0,.12)">
-  <svg style="position:absolute;left:12px;top:11px" width="19" height="11" viewBox="0 0 19 11">
-    <rect width="19" height="11" fill="#fff"/>
-    <g fill="#c8102e"><rect y="0" width="19" height="0.85"/><rect y="1.7" width="19" height="0.85"/><rect y="3.4" width="19" height="0.85"/><rect y="5.1" width="19" height="0.85"/><rect y="6.8" width="19" height="0.85"/><rect y="8.5" width="19" height="0.85"/><rect y="10.2" width="19" height="0.85"/></g>
-    <rect width="8.5" height="6" fill="#3c3b6e"/>
-  </svg>
-  <span style="position:absolute;left:37px;top:11px">English</span>
+<div class="select" style="top:333px;height:32px">
+  <select id="lang" class="native" aria-label="Language">
+    <option value="en">🇺🇸 English</option>
+    <option value="bg">🇧🇬 Български</option>
+    <option value="de">🇩🇪 Deutsch</option>
+    <option value="ru">🇷🇺 Русский</option>
+    <option value="es">🇪🇸 Español</option>
+  </select>
   <svg class="chev" width="8" height="12" viewBox="0 0 8 12"><path d="M1 4.5 4 1.5 7 4.5M1 7.5 4 10.5 7 7.5" stroke="#555" stroke-width="1.2" fill="none"/></svg>
 </div>
 
-<div class="txt lbl" style="left:82px;top:384px">Time Unit</div>
+<div class="txt lbl" id="lblTimeUnit" style="left:82px;top:384px">Time Unit</div>
 <div class="select" style="top:404px;height:32px">
-  <span>Week</span>
+  <span id="timeUnitText">Week</span>
   <svg class="chev" width="8" height="12" viewBox="0 0 8 12"><path d="M1 4.5 4 1.5 7 4.5M1 7.5 4 10.5 7 7.5" stroke="#555" stroke-width="1.2" fill="none"/></svg>
 </div>
 
-<div class="txt lbl" style="left:82px;top:458px">Number of Periods</div>
+<div class="txt lbl" id="lblPeriods" style="left:82px;top:458px">Number of Periods</div>
 <select id="periods" class="select" style="top:478px;height:32px;-webkit-appearance:none;appearance:none;border:none;background:#fff;font:12.5px 'Segoe UI','Helvetica Neue',Arial,sans-serif;color:#333;padding:0 12px;outline:none"></select>
 <svg class="abs" style="left:267px;top:486px;pointer-events:none" width="8" height="12" viewBox="0 0 8 12"><path d="M1 4.5 4 1.5 7 4.5M1 7.5 4 10.5 7 7.5" stroke="#555" stroke-width="1.2" fill="none"/></svg>
 
-<div class="txt lbl" style="left:82px;top:533px">Currency</div>
+<div class="txt lbl" id="lblCurrency" style="left:82px;top:533px">Currency</div>
 <div class="select" style="top:552px;height:36px">
   <span style="font-size:13px;color:#555;margin-right:10px">$</span><span>USD</span>
   <svg class="chev" width="8" height="12" viewBox="0 0 8 12"><path d="M1 4.5 4 1.5 7 4.5M1 7.5 4 10.5 7 7.5" stroke="#555" stroke-width="1.2" fill="none"/></svg>
@@ -103,27 +105,27 @@
 
 <!-- widget promo card -->
 <div class="card" style="left:67px;top:669px;width:233px;height:306px"></div>
-<div class="txt" style="left:82px;top:683px;font-size:15px;font-weight:600;line-height:23.5px;color:#222">
+<div class="txt" id="promoTitle" style="left:82px;top:683px;width:205px;white-space:normal;font-size:15px;font-weight:600;line-height:23.5px;color:#222">
   Would you like to leverage a<br>widget like this one in your<br>campaigns?
 </div>
-<div class="abs" style="left:82px;top:768px;width:205px;font-size:12.5px;line-height:18.5px;color:#444">
-  <p style="margin-bottom:9px">Widget like this are always valued<br>by customers.</p>
-  <p style="margin-bottom:9px">They are a great way to stimulate<br>engagement and get more people<br>to talk about your products.</p>
-  <p style="margin-bottom:9px">It's also a great way to generate<br>leads.</p>
-  <p><a href="#" style="color:#2b4a9c;font-weight:600;text-decoration:none">Click here to learn more about<br>how to get one.</a></p>
+<div class="abs" id="promoBody" style="left:82px;top:768px;width:205px;font-size:12.5px;line-height:18.5px;color:#444">
+  <p id="promo1" style="margin-bottom:9px">Widget like this are always valued<br>by customers.</p>
+  <p id="promo2" style="margin-bottom:9px">They are a great way to stimulate<br>engagement and get more people<br>to talk about your products.</p>
+  <p id="promo3" style="margin-bottom:9px">It's also a great way to generate<br>leads.</p>
+  <p id="promo4"><a href="#" style="color:#2b4a9c;font-weight:600;text-decoration:none">Click here to learn more about<br>how to get one.</a></p>
 </div>
 
 <!-- freepik credit -->
 <div class="card" style="left:67px;top:990px;width:233px;height:50px"></div>
-<div class="txt" style="left:82px;top:1011px;font-size:12px;color:#333">Logo: Designed by <b style="color:#2b4a9c">Freepik</b></div>
+<div class="txt" id="logoBy" style="left:82px;top:1011px;font-size:12px;color:#333">Logo: Designed by <b style="color:#2b4a9c">Freepik</b></div>
 
 <!-- ============ CENTER COLUMN ============ -->
 <!-- chart card + svg (absolute page coordinates) -->
 <div class="card" style="left:316px;top:44px;width:703px;height:396px"></div>
 <svg id="chart" class="abs" style="left:316px;top:44px" width="703" height="396" viewBox="316 44 703 396"></svg>
 
-<div class="section" style="top:485px">Revenue</div>
-<div class="section" style="top:768px">Expenses</div>
+<div class="section" id="secRevenue" style="top:485px">Revenue</div>
+<div class="section" id="secExpenses" style="top:768px">Expenses</div>
 
 <!-- slider cards are generated from the config below -->
 <div id="sliders"></div>
@@ -131,38 +133,38 @@
 <!-- ============ RIGHT COLUMN ============ -->
 <!-- campaign summary -->
 <div class="card" style="left:1035px;top:44px;width:233px;height:503px"></div>
-<div class="txt" style="left:1049px;top:64px;font-size:18px;color:#222">Campaign Summary</div>
+<div class="txt" id="sumTitle" style="left:1049px;top:64px;font-size:18px;color:#222">Campaign Summary</div>
 <div class="txt" style="left:1049px;top:108px;font-size:16px;color:#333" id="sumHeadline">Profitable in week #1</div>
 <div class="abs" style="left:1049px;top:151px;width:204px;height:1.5px;background:#333"></div>
 <div class="txt" style="left:1049px;top:172px;font-size:13px;font-weight:600;color:#222" id="sumWeekLabel">At week #12:</div>
-<div class="row" style="top:205px;height:14px">Customers:<b id="sumCust" style="color:#222">3052</b></div>
-<div class="row" style="top:232px;height:14px">Revenue:<b id="sumRev" style="color:#4f9a3f">$39,558.73</b></div>
-<div class="row" style="top:259px;height:14px">Expenses:<b id="sumExp" style="color:#d6302a">$8,693.12</b></div>
+<div class="row" style="top:205px;height:14px"><span id="lCust">Customers:</span><b id="sumCust" style="color:#222">3052</b></div>
+<div class="row" style="top:232px;height:14px"><span id="lRev">Revenue:</span><b id="sumRev" style="color:#4f9a3f">$39,558.73</b></div>
+<div class="row" style="top:259px;height:14px"><span id="lExp">Expenses:</span><b id="sumExp" style="color:#d6302a">$8,693.12</b></div>
 
-<div class="stat-box" style="top:296px;height:66px"><span class="k" style="top:21px">Total Profit</span><span class="v" style="top:44px" id="sumProfit">$30,865.61</span></div>
-<div class="stat-box" style="top:379px;height:67px"><span class="k" style="top:21px">Average Retention</span><span class="v" style="top:44px" id="sumRet">50.00 weeks</span></div>
-<div class="stat-box" style="top:463px;height:66px"><span class="k" style="top:21px">Return on Investment</span><span class="v" style="top:44px" id="sumRoi">355.06%</span></div>
+<div class="stat-box" style="top:296px;height:66px"><span class="k" id="kProfit" style="top:21px">Total Profit</span><span class="v" style="top:44px" id="sumProfit">$30,865.61</span></div>
+<div class="stat-box" style="top:379px;height:67px"><span class="k" id="kRet" style="top:21px">Average Retention</span><span class="v" style="top:44px" id="sumRet">50.00 weeks</span></div>
+<div class="stat-box" style="top:463px;height:66px"><span class="k" id="kRoi" style="top:21px">Return on Investment</span><span class="v" style="top:44px" id="sumRoi">355.06%</span></div>
 
 <!-- export -->
 <div class="card" style="left:1035px;top:562px;width:233px;height:138px"></div>
-<div class="txt" style="left:1065px;top:596px;font-size:13px;color:#333">Export Data</div>
+<div class="txt" id="lblExport" style="left:1065px;top:596px;font-size:13px;color:#333">Export Data</div>
 <svg class="abs" style="left:1222px;top:594px" width="16" height="16" viewBox="0 0 16 16"><path d="M8 1.5v8.5M4.5 6.8 8 10.3l3.5-3.5M2 10.5v3h12v-3" stroke="#555" stroke-width="1.2" fill="none"/></svg>
 <button class="btn btn-green" style="top:627px" id="btnDownload">
-  <svg width="14" height="14" viewBox="0 0 16 16"><path d="M8 1.5v8.5M4.5 6.8 8 10.3l3.5-3.5M2 10.5v3h12v-3" stroke="#fff" stroke-width="1.4" fill="none"/></svg>Download CSV
+  <svg width="14" height="14" viewBox="0 0 16 16"><path d="M8 1.5v8.5M4.5 6.8 8 10.3l3.5-3.5M2 10.5v3h12v-3" stroke="#fff" stroke-width="1.4" fill="none"/></svg><span id="btnDl">Download CSV</span>
 </button>
 
 <!-- load data -->
 <div class="card" style="left:1035px;top:721px;width:233px;height:147px"></div>
-<div class="txt" style="left:1065px;top:755px;font-size:13px;color:#333">Load Data</div>
+<div class="txt" id="lblLoad" style="left:1065px;top:755px;font-size:13px;color:#333">Load Data</div>
 <svg class="abs" style="left:1222px;top:753px" width="16" height="16" viewBox="0 0 16 16"><path d="M8 10V1.5M4.5 5 8 1.5 11.5 5M2 10.5v3h12v-3" stroke="#555" stroke-width="1.2" fill="none"/></svg>
 <button class="btn btn-blue" style="top:786px" id="btnLoad">
-  <svg width="14" height="14" viewBox="0 0 16 16"><path d="M8 10V1.5M4.5 5 8 1.5 11.5 5M2 10.5v3h12v-3" stroke="#fff" stroke-width="1.4" fill="none"/></svg>Load CSV
+  <svg width="14" height="14" viewBox="0 0 16 16"><path d="M8 10V1.5M4.5 5 8 1.5 11.5 5M2 10.5v3h12v-3" stroke="#fff" stroke-width="1.4" fill="none"/></svg><span id="btnLd">Load CSV</span>
 </button>
 <input type="file" id="fileIn" accept=".csv,text/csv" hidden>
 
 <!-- let's connect -->
 <div class="card" style="left:1035px;top:881px;width:233px;height:186px"></div>
-<div class="txt" style="left:1065px;top:931px;font-size:13px;color:#333">Let's connect</div>
+<div class="txt" id="lblConnect" style="left:1065px;top:931px;font-size:13px;color:#333">Let's connect</div>
 <svg class="abs" style="left:1228px;top:931px" width="10" height="12" viewBox="0 0 10 12"><circle cx="8" cy="2" r="1.6" fill="none" stroke="#777" stroke-width="1"/><circle cx="2" cy="6" r="1.6" fill="none" stroke="#777" stroke-width="1"/><circle cx="8" cy="10" r="1.6" fill="none" stroke="#777" stroke-width="1"/><path d="M8 2 2 6 8 10" stroke="#777" stroke-width="1" fill="none"/></svg>
 
 <div class="social" style="left:1064px;top:962px;background:#3b82f6">
@@ -179,16 +181,103 @@
 </div>
 
 <script>
+/* ---------- translations ---------- */
+const T = {
+  en: {
+    timeUnit:'Time Unit', week:'Week', periods:'Number of Periods', currency:'Currency',
+    promoTitle:'Would you like to leverage a<br>widget like this one in your<br>campaigns?',
+    promo1:'Widget like this are always valued<br>by customers.',
+    promo2:'They are a great way to stimulate<br>engagement and get more people<br>to talk about your products.',
+    promo3:"It's also a great way to generate<br>leads.",
+    promo4:'Click here to learn more about<br>how to get one.',
+    logoBy:'Logo: Designed by', tagline:'EMAIL CAMPAIGN',
+    revenue:'Revenue', expenses:'Expenses',
+    labels:{launch:'Launching Customers', rpc:'Revenue Per Conversion', growth:'Customer Growth Rate', response:'Average Response Rate', churn:'Customer Churn Rate', variable:'Variable Cost', fixed:'Fixed Costs', starting:'Starting Cost'},
+    chartTitle:'Metrics Over Time', profit:'Profit', customers:'Customers', period:'Period',
+    summary:'Campaign Summary', profitable:'Profitable in week #{n}', notProfitable:'Not profitable in this period', atWeek:'At week #{n}:',
+    rowCustomers:'Customers:', rowRevenue:'Revenue:', rowExpenses:'Expenses:',
+    totalProfit:'Total Profit', avgRetention:'Average Retention', roi:'Return on Investment', weeks:'weeks',
+    exportData:'Export Data', downloadCsv:'Download CSV', loadData:'Load Data', loadCsv:'Load CSV', connect:"Let's connect"
+  },
+  bg: {
+    timeUnit:'Единица за време', week:'Седмица', periods:'Брой периоди', currency:'Валута',
+    promoTitle:'Бихте ли искали да използвате уиджет като този<br>в кампаниите си?',
+    promo1:'Уиджети като този винаги са ценени<br>от клиентите.',
+    promo2:'Те са чудесен начин да стимулирате<br>ангажираността и да накарате повече<br>хора да говорят за продуктите ви.',
+    promo3:'Освен това са чудесен начин да генерирате<br>потенциални клиенти.',
+    promo4:'Кликнете тук, за да научите повече<br>как да получите такъв.',
+    logoBy:'Логото е създадено от', tagline:'ИМЕЙЛ КАМПАНИЯ',
+    revenue:'Приходи', expenses:'Разходи',
+    labels:{launch:'Начален брой клиенти', rpc:'Приход на конверсия', growth:'Темп на растеж на клиентите', response:'Среден процент отговори', churn:'Процент на отпадане на клиенти', variable:'Променливи разходи', fixed:'Постоянни разходи', starting:'Начални разходи'},
+    chartTitle:'Показатели във времето', profit:'Печалба', customers:'Клиенти', period:'Период',
+    summary:'Обобщение на кампанията', profitable:'Печеливша от седмица #{n}', notProfitable:'Не е печеливша в този период', atWeek:'За седмица #{n}:',
+    rowCustomers:'Клиенти:', rowRevenue:'Приходи:', rowExpenses:'Разходи:',
+    totalProfit:'Обща печалба', avgRetention:'Средно задържане', roi:'Възвръщаемост на инвестицията', weeks:'седмици',
+    exportData:'Експорт на данни', downloadCsv:'Изтегли CSV', loadData:'Зареждане на данни', loadCsv:'Зареди CSV', connect:'Свържете се'
+  },
+  de: {
+    timeUnit:'Zeiteinheit', week:'Woche', periods:'Anzahl der Perioden', currency:'Währung',
+    promoTitle:'Möchten Sie ein Widget wie dieses<br>in Ihren Kampagnen nutzen?',
+    promo1:'Widgets wie dieses werden von Kunden<br>immer geschätzt.',
+    promo2:'Sie sind eine großartige Möglichkeit, das<br>Engagement zu steigern und mehr Menschen<br>dazu zu bringen, über Ihre Produkte zu sprechen.',
+    promo3:'Außerdem sind sie eine großartige Möglichkeit,<br>Leads zu generieren.',
+    promo4:'Klicken Sie hier, um mehr darüber zu erfahren,<br>wie Sie eines erhalten.',
+    logoBy:'Logo: Gestaltet von', tagline:'E-MAIL-KAMPAGNE',
+    revenue:'Umsatz', expenses:'Ausgaben',
+    labels:{launch:'Anfängliche Kunden', rpc:'Umsatz pro Conversion', growth:'Kundenwachstumsrate', response:'Durchschnittliche Antwortrate', churn:'Kundenabwanderungsrate', variable:'Variable Kosten', fixed:'Fixkosten', starting:'Startkosten'},
+    chartTitle:'Kennzahlen im Zeitverlauf', profit:'Gewinn', customers:'Kunden', period:'Periode',
+    summary:'Kampagnenübersicht', profitable:'Profitabel ab Woche #{n}', notProfitable:'In diesem Zeitraum nicht profitabel', atWeek:'In Woche #{n}:',
+    rowCustomers:'Kunden:', rowRevenue:'Umsatz:', rowExpenses:'Ausgaben:',
+    totalProfit:'Gesamtgewinn', avgRetention:'Durchschnittliche Verweildauer', roi:'Kapitalrendite', weeks:'Wochen',
+    exportData:'Daten exportieren', downloadCsv:'CSV herunterladen', loadData:'Daten laden', loadCsv:'CSV laden', connect:'Vernetzen Sie sich'
+  },
+  ru: {
+    timeUnit:'Единица времени', week:'Неделя', periods:'Количество периодов', currency:'Валюта',
+    promoTitle:'Хотите использовать в своих кампаниях<br>виджет, похожий на этот?',
+    promo1:'Такие виджеты всегда высоко ценятся<br>клиентами.',
+    promo2:'Они отлично стимулируют вовлечённость<br>и побуждают больше людей<br>говорить о ваших продуктах.',
+    promo3:'Это также отличный способ<br>привлекать потенциальных клиентов.',
+    promo4:'Нажмите здесь, чтобы узнать больше<br>о том, как его получить.',
+    logoBy:'Логотип разработан:', tagline:'EMAIL-КАМПАНИЯ',
+    revenue:'Выручка', expenses:'Расходы',
+    labels:{launch:'Начальное число клиентов', rpc:'Выручка с конверсии', growth:'Темп роста клиентов', response:'Средний процент отклика', churn:'Процент оттока клиентов', variable:'Переменные расходы', fixed:'Постоянные расходы', starting:'Начальные расходы'},
+    chartTitle:'Показатели во времени', profit:'Прибыль', customers:'Клиенты', period:'Период',
+    summary:'Сводка по кампании', profitable:'Прибыльна с недели #{n}', notProfitable:'В этом периоде не прибыльна', atWeek:'На неделе #{n}:',
+    rowCustomers:'Клиенты:', rowRevenue:'Выручка:', rowExpenses:'Расходы:',
+    totalProfit:'Общая прибыль', avgRetention:'Среднее удержание', roi:'Возврат инвестиций', weeks:'недель',
+    exportData:'Экспорт данных', downloadCsv:'Скачать CSV', loadData:'Загрузка данных', loadCsv:'Загрузить CSV', connect:'Свяжитесь с нами'
+  },
+  es: {
+    timeUnit:'Unidad de tiempo', week:'Semana', periods:'Número de periodos', currency:'Moneda',
+    promoTitle:'¿Te gustaría usar un widget como este<br>en tus campañas?',
+    promo1:'Los widgets como este siempre son<br>muy valorados por los clientes.',
+    promo2:'Son una gran forma de fomentar la<br>interacción y de lograr que más personas<br>hablen de tus productos.',
+    promo3:'También son una excelente forma de<br>generar clientes potenciales.',
+    promo4:'Haz clic aquí para saber más<br>sobre cómo conseguir uno.',
+    logoBy:'Logotipo diseñado por', tagline:'CAMPAÑA DE EMAIL',
+    revenue:'Ingresos', expenses:'Gastos',
+    labels:{launch:'Clientes iniciales', rpc:'Ingreso por conversión', growth:'Tasa de crecimiento de clientes', response:'Tasa de respuesta media', churn:'Tasa de abandono de clientes', variable:'Costo variable', fixed:'Costos fijos', starting:'Costo inicial'},
+    chartTitle:'Métricas a lo largo del tiempo', profit:'Beneficio', customers:'Clientes', period:'Periodo',
+    summary:'Resumen de la campaña', profitable:'Rentable desde la semana #{n}', notProfitable:'No rentable en este periodo', atWeek:'En la semana #{n}:',
+    rowCustomers:'Clientes:', rowRevenue:'Ingresos:', rowExpenses:'Gastos:',
+    totalProfit:'Beneficio total', avgRetention:'Retención media', roi:'Retorno de la inversión', weeks:'semanas',
+    exportData:'Exportar datos', downloadCsv:'Descargar CSV', loadData:'Cargar datos', loadCsv:'Cargar CSV', connect:'Conéctate'
+  }
+};
+const LOCALE = {en:'en-US', bg:'bg-BG', de:'de-DE', ru:'ru-RU', es:'es-ES'};
+let lang = 'en';
+const tr = () => T[lang];
+
 /* ---------- configuration ---------- */
 const sliderDefs = [
-  {id:'launch',   label:'Launching Customers',    x:316, y:522, w:343, tl:15, tw:312, max:1000, val:119},
-  {id:'rpc',      label:'Revenue Per Conversion', x:675, y:522, w:328, tl:14, tw:313, max:1000, val:64.8},
-  {id:'growth',   label:'Customer Growth Rate',   x:316, y:641, w:343, tl:15, tw:312, max:1,    val:0.15},
-  {id:'response', label:'Average Response Rate',  x:675, y:641, w:328, tl:14, tw:313, max:1,    val:0.2},
-  {id:'churn',    label:'Customer Churn Rate',    x:316, y:803, w:343, tl:15, tw:312, max:1,    val:0.02},
-  {id:'variable', label:'Variable Cost',          x:675, y:803, w:328, tl:14, tw:313, max:1000, val:10.8},
-  {id:'fixed',    label:'Fixed Costs',            x:316, y:923, w:343, tl:15, tw:312, max:1000, val:175},
-  {id:'starting', label:'Starting Cost',          x:675, y:923, w:328, tl:14, tw:313, max:1000, val:0}
+  {id:'launch',   x:316, y:522, w:343, tl:15, tw:312, max:1000, val:119},
+  {id:'rpc',      x:675, y:522, w:328, tl:14, tw:313, max:1000, val:64.8},
+  {id:'growth',   x:316, y:641, w:343, tl:15, tw:312, max:1,    val:0.15},
+  {id:'response', x:675, y:641, w:328, tl:14, tw:313, max:1,    val:0.2},
+  {id:'churn',    x:316, y:803, w:343, tl:15, tw:312, max:1,    val:0.02},
+  {id:'variable', x:675, y:803, w:328, tl:14, tw:313, max:1000, val:10.8},
+  {id:'fixed',    x:316, y:923, w:343, tl:15, tw:312, max:1000, val:175},
+  {id:'starting', x:675, y:923, w:328, tl:14, tw:313, max:1000, val:0}
 ];
 const state = {};
 sliderDefs.forEach(d => state[d.id] = d.val);
@@ -203,7 +292,7 @@ sliderDefs.forEach(d => {
   card.className = 'scard';
   card.style.cssText = `left:${d.x}px;top:${d.y}px;width:${d.w}px;height:104px`;
   card.innerHTML = `
-    <div class="name">${d.label}${infoIcon}</div>
+    <div class="name"><span id="lbl-${d.id}"></span>${infoIcon}</div>
     <input class="val" id="in-${d.id}" inputmode="decimal" autocomplete="off">
     <div class="track" id="tr-${d.id}" style="left:${d.tl}px;width:${d.tw}px">
       <div class="fill" id="fi-${d.id}"></div>
@@ -256,7 +345,8 @@ function model(){
   return rows;
 }
 
-const money = v => '$' + v.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+const num = (v, min = 0, max = 2) => v.toLocaleString(LOCALE[lang], {minimumFractionDigits:min, maximumFractionDigits:max});
+const money = v => '$' + num(v, 2, 2);
 
 /* ---------- chart ---------- */
 function renderChart(rows){
@@ -265,10 +355,13 @@ function renderChart(rows){
   // Mapping that reproduces the reference chart's scale: bars = customers, line = profit.
   const barV  = c => 3.56 + 0.00368 * c;
   const profV = p => 3.56 + 0.00038 * p;
+  const t = tr();
   let g = '';
-  g += '<text x="332" y="73" font-size="12" fill="#222">Metrics Over Time</text>';
-  g += '<circle cx="888" cy="69" r="4" fill="#6a9a4a"/><text x="896" y="73" font-size="11" fill="#333">Profit</text>';
-  g += '<circle cx="940" cy="69" r="4" fill="#3c5aa6"/><text x="947" y="73" font-size="11" fill="#333">Customers</text>';
+  g += `<text x="332" y="73" font-size="12" fill="#222">${t.chartTitle}</text>`;
+  // legend positions: English keeps the reference layout; longer labels get more room
+  const [pd, pt, cd, ct] = lang === 'en' ? [888, 896, 940, 947] : [832, 840, 914, 921];
+  g += `<circle cx="${pd}" cy="69" r="4" fill="#6a9a4a"/><text x="${pt}" y="73" font-size="11" fill="#333">${t.profit}</text>`;
+  g += `<circle cx="${cd}" cy="69" r="4" fill="#3c5aa6"/><text x="${ct}" y="73" font-size="11" fill="#333">${t.customers}</text>`;
   for (let v = 0; v <= 14; v += 2){
     const y = Y(v);
     g += `<line x1="${x0}" x2="896" y1="${y}" y2="${y}" stroke="#ebebeb" stroke-width="1"/>`;
@@ -287,12 +380,13 @@ function renderChart(rows){
   const pts = rows.map((r, i) => [x0 + (i + .5) * step, Y(profV(r.profit))]);
   g += `<polyline points="${pts.map(p => p.join(',')).join(' ')}" fill="none" stroke="#6a9a4a" stroke-width="4" stroke-linejoin="round"/>`;
   pts.forEach(([x, y]) => g += `<circle cx="${x}" cy="${y}" r="6" fill="#fff" stroke="#6a9a4a" stroke-width="3"/>`);
-  g += '<text x="640" y="422" font-size="9" text-anchor="middle" fill="#333">Period</text>';
+  g += `<text x="640" y="422" font-size="9" text-anchor="middle" fill="#333">${t.period}</text>`;
   document.getElementById('chart').innerHTML = g;
 }
 
 /* ---------- summary + render ---------- */
 function render(){
+  const t = tr();
   // sync inputs and sliders
   sliderDefs.forEach(d => {
     const v = state[d.id];
@@ -307,20 +401,66 @@ function render(){
   const rows = model();
   const last = rows[rows.length - 1];
   const firstProfit = rows.findIndex(r => r.profit > 0);
-  document.getElementById('sumHeadline').textContent =
-    firstProfit >= 0 ? `Profitable in week #${firstProfit + 1}` : 'Not profitable in this period';
-  document.getElementById('sumWeekLabel').textContent = `At week #${last.week}:`;
-  document.getElementById('sumCust').textContent = Math.round(last.customers);
+  document.getElementById('sumHeadline').textContent = firstProfit >= 0
+    ? t.profitable.replace('{n}', firstProfit + 1)
+    : t.notProfitable;
+  document.getElementById('sumWeekLabel').textContent = t.atWeek.replace('{n}', last.week);
+  document.getElementById('sumCust').textContent = String(Math.round(last.customers));
   document.getElementById('sumRev').textContent = money(last.revenue);
   document.getElementById('sumExp').textContent = money(last.expenses);
   document.getElementById('sumProfit').textContent = money(last.profit);
   document.getElementById('sumRet').textContent =
-    (state.churn > 0 ? (1 / state.churn).toFixed(2) : '∞') + ' weeks';
+    (state.churn > 0 ? num(1 / state.churn, 2, 2) : '∞') + ' ' + t.weeks;
   document.getElementById('sumRoi').textContent =
-    (last.expenses > 0 ? (last.profit / last.expenses * 100).toFixed(2) : '0.00') + '%';
+    (last.expenses > 0 ? num(last.profit / last.expenses * 100, 2, 2) : num(0, 2, 2)) + '%';
 
   renderChart(rows);
 }
+
+/* ---------- static text (language) ---------- */
+function applyLang(){
+  const t = tr();
+  const set = (id, html) => { document.getElementById(id).innerHTML = html; };
+  document.documentElement.lang = lang;
+  document.getElementById('lang').value = lang;
+  set('lblTimeUnit', t.timeUnit);
+  set('timeUnitText', t.week);
+  set('lblPeriods', t.periods);
+  set('lblCurrency', t.currency);
+  // English keeps the reference line breaks; other languages wrap naturally in the card.
+  const flat = s => lang === 'en' ? s : s.replace(/<br>/g, ' ');
+  document.getElementById('promoBody').style.fontSize = lang === 'en' ? '12.5px' : '11.5px';
+  document.getElementById('promoBody').style.lineHeight = lang === 'en' ? '18.5px' : '16.5px';
+  document.getElementById('sumTitle').style.fontSize = lang === 'en' ? '18px' : '15.5px';
+  set('promoTitle', flat(t.promoTitle));
+  set('promo1', flat(t.promo1));
+  set('promo2', flat(t.promo2));
+  set('promo3', flat(t.promo3));
+  set('promo4', `<a href="#" style="color:#2b4a9c;font-weight:600;text-decoration:none">${flat(t.promo4)}</a>`);
+  set('logoBy', `${t.logoBy} <b style="color:#2b4a9c">Freepik</b>`);
+  set('tagline', t.tagline);
+  set('secRevenue', t.revenue);
+  set('secExpenses', t.expenses);
+  set('sumTitle', t.summary);
+  set('lCust', t.rowCustomers);
+  set('lRev', t.rowRevenue);
+  set('lExp', t.rowExpenses);
+  set('kProfit', t.totalProfit);
+  set('kRet', t.avgRetention);
+  set('kRoi', t.roi);
+  set('lblExport', t.exportData);
+  set('btnDl', t.downloadCsv);
+  set('lblLoad', t.loadData);
+  set('btnLd', t.loadCsv);
+  set('lblConnect', t.connect);
+  sliderDefs.forEach(d => set('lbl-' + d.id, t.labels[d.id]));
+  render();
+}
+
+document.getElementById('lang').addEventListener('change', e => {
+  lang = e.target.value;
+  applyLang();
+});
 
 /* ---------- periods select ---------- */
 const periods = document.getElementById('periods');
@@ -363,7 +503,7 @@ document.getElementById('fileIn').addEventListener('change', async e => {
   e.target.value = '';
 });
 
-render();
+applyLang();
 </script>
 </body>
 </html>
