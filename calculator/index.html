@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Results Predictor – Email Campaign</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#fff}
+  body{width:1320px;min-height:1104px;position:relative;
+       font-family:"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;color:#2b2b2b;-webkit-font-smoothing:antialiased}
+  .panel{position:absolute;left:32px;top:32px;width:1248px;height:1040px;background:#f5f6f8}
+  .card{position:absolute;background:#fff;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.09)}
+  .abs{position:absolute}
+  .txt{position:absolute;white-space:nowrap;line-height:1}
+  .lbl{font-size:12.5px;color:#333}
+  .select{position:absolute;left:82px;width:203px;background:#fff;border-radius:4px;
+          box-shadow:0 1px 3px rgba(0,0,0,.12);font-size:12.5px;color:#333;display:flex;align-items:center;padding:0 12px}
+  .select .chev{position:absolute;right:12px;top:50%;transform:translateY(-50%)}
+  .sel-lang{border:none}
+  .section{position:absolute;left:316px;font-size:15px;font-weight:600;color:#222;line-height:1}
+
+  /* slider cards */
+  .scard{position:absolute;background:#fff;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.09)}
+  .scard .name{position:absolute;left:15px;top:18px;font-size:12.5px;color:#333;white-space:nowrap;line-height:16px;display:flex;align-items:center;gap:6px}
+  .info{width:13px;height:13px;flex:none}
+  .val{position:absolute;left:252px;top:14px;width:76px;height:25px;border:none;background:#fff;
+       box-shadow:0 1px 3px rgba(0,0,0,.13);border-radius:2px;text-align:right;padding:0 10px;
+       font:12px "Segoe UI","Helvetica Neue",Arial,sans-serif;color:#333;outline:none}
+  .track{position:absolute;top:55px;height:10px;background:#e8e8e8;border-radius:5px;cursor:pointer;touch-action:none}
+  .fill{position:absolute;left:0;top:0;height:10px;background:#6a9a4a;border-radius:5px 0 0 5px}
+  .handle{position:absolute;top:-10px;width:30px;height:30px;margin-left:-15px;border-radius:50%;
+          background:#fff;border:3px solid #3f5ba8;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+  .rng{position:absolute;top:76px;font-size:10px;color:#444;line-height:1}
+
+  /* right column */
+  .stat-box{position:absolute;left:1049px;width:204px;background:#f5f6f8;border-radius:4px;text-align:center}
+  .stat-box .k{position:absolute;left:0;right:0;font-size:12.5px;color:#333;line-height:1;top:16px!important}
+  .stat-box .v{position:absolute;left:0;right:0;font-size:16px;font-weight:600;color:#222;line-height:1;top:38px!important}
+  .row{position:absolute;left:1049px;width:204px;font-size:12.5px;color:#333;line-height:1}
+  .row b{position:absolute;right:0;top:0;font-weight:400}
+  .btn{position:absolute;left:1064px;width:175px;height:34px;border:none;border-radius:3px;color:#fff;
+       font:13px "Segoe UI","Helvetica Neue",Arial,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+  .btn-green{background:#6b9b4b}
+  .btn-blue{background:#3e5ba8}
+  .social{position:absolute;width:82px;height:34px;border-radius:3px;display:flex;align-items:center;justify-content:center}
+</style>
+</head>
+<body>
+
+<div class="panel"></div>
+
+<!-- ============ LEFT COLUMN ============ -->
+<!-- logo -->
+<svg class="abs" style="left:110px;top:70px" width="146" height="96" viewBox="0 0 146 96" aria-hidden="true">
+  <defs>
+    <linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4c7fd6"/><stop offset="1" stop-color="#1d3d8c"/>
+    </linearGradient>
+    <linearGradient id="gGreen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8bc34a"/><stop offset="1" stop-color="#2e7d32"/>
+    </linearGradient>
+  </defs>
+  <path d="M2 50 C30 4 100 0 144 48 C104 96 34 98 2 50Z" fill="url(#gBlue)"/>
+  <path d="M2 50 C30 4 92 2 112 30 C84 26 46 36 2 50Z" fill="url(#gGreen)"/>
+  <circle cx="72" cy="48" r="30" fill="#fff"/>
+  <circle cx="72" cy="48" r="22" fill="url(#gGreen)"/>
+  <circle cx="72" cy="48" r="11" fill="#fff"/>
+  <circle cx="75" cy="46" r="5" fill="#1d3d8c"/>
+</svg>
+<div class="txt" style="left:82px;top:176px;width:202px;text-align:center;font-size:18.5px;letter-spacing:-.4px;color:#222">
+  <span style="font-weight:800">RESULTS</span><span style="font-weight:500">PREDICTOR</span>
+</div>
+<div class="txt" style="left:87px;top:199px;width:192px;text-align:center;font-size:9.5px;letter-spacing:.4px;color:#444">EMAIL CAMPAIGN</div>
+
+<!-- settings card -->
+<div class="card" style="left:67px;top:312px;width:233px;height:318px"></div>
+<div class="select sel-lang" style="top:333px;height:32px;box-shadow:0 1px 3px rgba(0,0,0,.12)">
+  <svg style="position:absolute;left:12px;top:11px" width="19" height="11" viewBox="0 0 19 11">
+    <rect width="19" height="11" fill="#fff"/>
+    <g fill="#c8102e"><rect y="0" width="19" height="0.85"/><rect y="1.7" width="19" height="0.85"/><rect y="3.4" width="19" height="0.85"/><rect y="5.1" width="19" height="0.85"/><rect y="6.8" width="19" height="0.85"/><rect y="8.5" width="19" height="0.85"/><rect y="10.2" width="19" height="0.85"/></g>
+    <rect width="8.5" height="6" fill="#3c3b6e"/>
+  </svg>
+  <span style="position:absolute;left:37px;top:11px">English</span>
+  <svg class="chev" width="8" height="12" viewBox="0 0 8 12"><path d="M1 4.5 4 1.5 7 4.5M1 7.5 4 10.5 7 7.5" stroke="#555" stroke-width="1.2" fill="none"/></svg>
+</div>
+
+<div class="txt lbl" style="left:82px;top:384px">Time Unit</div>
+<div class="select" style="top:404px;height:32px">
+  <span>Week</span>
+  <svg class="chev" width="8" height="12" viewBox="0 0 8 12"><path d="M1 4.5 4 1.5 7 4.5M1 7.5 4 10.5 7 7.5" stroke="#555" stroke-width="1.2" fill="none"/></svg>
+</div>
+
+<div class="txt lbl" style="left:82px;top:458px">Number of Periods</div>
+<select id="periods" class="select" style="top:478px;height:32px;-webkit-appearance:none;appearance:none;border:none;background:#fff;font:12.5px 'Segoe UI','Helvetica Neue',Arial,sans-serif;color:#333;padding:0 12px;outline:none"></select>
+<svg class="abs" style="left:267px;top:486px;pointer-events:none" width="8" height="12" viewBox="0 0 8 12"><path d="M1 4.5 4 1.5 7 4.5M1 7.5 4 10.5 7 7.5" stroke="#555" stroke-width="1.2" fill="none"/></svg>
+
+<div class="txt lbl" style="left:82px;top:533px">Currency</div>
+<div class="select" style="top:552px;height:36px">
+  <span style="font-size:13px;color:#555;margin-right:10px">$</span><span>USD</span>
+  <svg class="chev" width="8" height="12" viewBox="0 0 8 12"><path d="M1 4.5 4 1.5 7 4.5M1 7.5 4 10.5 7 7.5" stroke="#555" stroke-width="1.2" fill="none"/></svg>
+</div>
+
+<!-- widget promo card -->
+<div class="card" style="left:67px;top:669px;width:233px;height:306px"></div>
+<div class="txt" style="left:82px;top:683px;font-size:15px;font-weight:600;line-height:23.5px;color:#222">
+  Would you like to leverage a<br>widget like this one in your<br>campaigns?
+</div>
+<div class="abs" style="left:82px;top:768px;width:205px;font-size:12.5px;line-height:18.5px;color:#444">
+  <p style="margin-bottom:9px">Widget like this are always valued<br>by customers.</p>
+  <p style="margin-bottom:9px">They are a great way to stimulate<br>engagement and get more people<br>to talk about your products.</p>
+  <p style="margin-bottom:9px">It's also a great way to generate<br>leads.</p>
+  <p><a href="#" style="color:#2b4a9c;font-weight:600;text-decoration:none">Click here to learn more about<br>how to get one.</a></p>
+</div>
+
+<!-- freepik credit -->
+<div class="card" style="left:67px;top:990px;width:233px;height:50px"></div>
+<div class="txt" style="left:82px;top:1011px;font-size:12px;color:#333">Logo: Designed by <b style="color:#2b4a9c">Freepik</b></div>
+
+<!-- ============ CENTER COLUMN ============ -->
+<!-- chart card + svg (absolute page coordinates) -->
+<div class="card" style="left:316px;top:44px;width:703px;height:396px"></div>
+<svg id="chart" class="abs" style="left:316px;top:44px" width="703" height="396" viewBox="316 44 703 396"></svg>
+
+<div class="section" style="top:485px">Revenue</div>
+<div class="section" style="top:768px">Expenses</div>
+
+<!-- slider cards are generated from the config below -->
+<div id="sliders"></div>
+
+<!-- ============ RIGHT COLUMN ============ -->
+<!-- campaign summary -->
+<div class="card" style="left:1035px;top:44px;width:233px;height:503px"></div>
+<div class="txt" style="left:1049px;top:64px;font-size:18px;color:#222">Campaign Summary</div>
+<div class="txt" style="left:1049px;top:108px;font-size:16px;color:#333" id="sumHeadline">Profitable in week #1</div>
+<div class="abs" style="left:1049px;top:151px;width:204px;height:1.5px;background:#333"></div>
+<div class="txt" style="left:1049px;top:172px;font-size:13px;font-weight:600;color:#222" id="sumWeekLabel">At week #12:</div>
+<div class="row" style="top:205px;height:14px">Customers:<b id="sumCust" style="color:#222">3052</b></div>
+<div class="row" style="top:232px;height:14px">Revenue:<b id="sumRev" style="color:#4f9a3f">$39,558.73</b></div>
+<div class="row" style="top:259px;height:14px">Expenses:<b id="sumExp" style="color:#d6302a">$8,693.12</b></div>
+
+<div class="stat-box" style="top:296px;height:66px"><span class="k" style="top:21px">Total Profit</span><span class="v" style="top:44px" id="sumProfit">$30,865.61</span></div>
+<div class="stat-box" style="top:379px;height:67px"><span class="k" style="top:21px">Average Retention</span><span class="v" style="top:44px" id="sumRet">50.00 weeks</span></div>
+<div class="stat-box" style="top:463px;height:66px"><span class="k" style="top:21px">Return on Investment</span><span class="v" style="top:44px" id="sumRoi">355.06%</span></div>
+
+<!-- export -->
+<div class="card" style="left:1035px;top:562px;width:233px;height:138px"></div>
+<div class="txt" style="left:1065px;top:596px;font-size:13px;color:#333">Export Data</div>
+<svg class="abs" style="left:1222px;top:594px" width="16" height="16" viewBox="0 0 16 16"><path d="M8 1.5v8.5M4.5 6.8 8 10.3l3.5-3.5M2 10.5v3h12v-3" stroke="#555" stroke-width="1.2" fill="none"/></svg>
+<button class="btn btn-green" style="top:627px" id="btnDownload">
+  <svg width="14" height="14" viewBox="0 0 16 16"><path d="M8 1.5v8.5M4.5 6.8 8 10.3l3.5-3.5M2 10.5v3h12v-3" stroke="#fff" stroke-width="1.4" fill="none"/></svg>Download CSV
+</button>
+
+<!-- load data -->
+<div class="card" style="left:1035px;top:721px;width:233px;height:147px"></div>
+<div class="txt" style="left:1065px;top:755px;font-size:13px;color:#333">Load Data</div>
+<svg class="abs" style="left:1222px;top:753px" width="16" height="16" viewBox="0 0 16 16"><path d="M8 10V1.5M4.5 5 8 1.5 11.5 5M2 10.5v3h12v-3" stroke="#555" stroke-width="1.2" fill="none"/></svg>
+<button class="btn btn-blue" style="top:786px" id="btnLoad">
+  <svg width="14" height="14" viewBox="0 0 16 16"><path d="M8 10V1.5M4.5 5 8 1.5 11.5 5M2 10.5v3h12v-3" stroke="#fff" stroke-width="1.4" fill="none"/></svg>Load CSV
+</button>
+<input type="file" id="fileIn" accept=".csv,text/csv" hidden>
+
+<!-- let's connect -->
+<div class="card" style="left:1035px;top:881px;width:233px;height:186px"></div>
+<div class="txt" style="left:1065px;top:931px;font-size:13px;color:#333">Let's connect</div>
+<svg class="abs" style="left:1228px;top:931px" width="10" height="12" viewBox="0 0 10 12"><circle cx="8" cy="2" r="1.6" fill="none" stroke="#777" stroke-width="1"/><circle cx="2" cy="6" r="1.6" fill="none" stroke="#777" stroke-width="1"/><circle cx="8" cy="10" r="1.6" fill="none" stroke="#777" stroke-width="1"/><path d="M8 2 2 6 8 10" stroke="#777" stroke-width="1" fill="none"/></svg>
+
+<div class="social" style="left:1064px;top:962px;background:#3b82f6">
+  <svg width="16" height="16" viewBox="0 0 24 24"><path d="M14 8V6c0-1 .5-1.5 1.5-1.5H17V1h-2.5C11.8 1 11 3 11 5.5V8H8.5v3.5H11V23h3V11.5h2.7L17.5 8z" fill="#fff"/></svg>
+</div>
+<div class="social" style="left:1154px;top:962px;background:linear-gradient(135deg,#7a3fd1 0%,#d6308a 55%,#f58529 100%)">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="#fff"/></svg>
+</div>
+<div class="social" style="left:1064px;top:1004px;background:#1f2633">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
+</div>
+<div class="social" style="left:1154px;top:1004px;background:#3b82f6">
+  <svg width="16" height="16" viewBox="0 0 24 24"><path d="M14 8V6c0-1 .5-1.5 1.5-1.5H17V1h-2.5C11.8 1 11 3 11 5.5V8H8.5v3.5H11V23h3V11.5h2.7L17.5 8z" fill="#fff"/></svg>
+</div>
+
+<script>
+/* ---------- configuration ---------- */
+const sliderDefs = [
+  {id:'launch',   label:'Launching Customers',    x:316, y:522, w:343, tl:15, tw:312, max:1000, val:119},
+  {id:'rpc',      label:'Revenue Per Conversion', x:675, y:522, w:328, tl:14, tw:313, max:1000, val:64.8},
+  {id:'growth',   label:'Customer Growth Rate',   x:316, y:641, w:343, tl:15, tw:312, max:1,    val:0.15},
+  {id:'response', label:'Average Response Rate',  x:675, y:641, w:328, tl:14, tw:313, max:1,    val:0.2},
+  {id:'churn',    label:'Customer Churn Rate',    x:316, y:803, w:343, tl:15, tw:312, max:1,    val:0.02},
+  {id:'variable', label:'Variable Cost',          x:675, y:803, w:328, tl:14, tw:313, max:1000, val:10.8},
+  {id:'fixed',    label:'Fixed Costs',            x:316, y:923, w:343, tl:15, tw:312, max:1000, val:175},
+  {id:'starting', label:'Starting Cost',          x:675, y:923, w:328, tl:14, tw:313, max:1000, val:0}
+];
+const state = {};
+sliderDefs.forEach(d => state[d.id] = d.val);
+state.periods = 12;
+
+const infoIcon = '<svg class="info" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="none" stroke="#777" stroke-width="1"/><path d="M5.2 5.6a1.9 1.9 0 1 1 2.6 1.8c-.5.2-.8.6-.8 1.1v.4" fill="none" stroke="#777" stroke-width="1"/><circle cx="7" cy="10.4" r=".7" fill="#777"/></svg>';
+
+/* ---------- build slider cards ---------- */
+const wrap = document.getElementById('sliders');
+sliderDefs.forEach(d => {
+  const card = document.createElement('div');
+  card.className = 'scard';
+  card.style.cssText = `left:${d.x}px;top:${d.y}px;width:${d.w}px;height:104px`;
+  card.innerHTML = `
+    <div class="name">${d.label}${infoIcon}</div>
+    <input class="val" id="in-${d.id}" inputmode="decimal" autocomplete="off">
+    <div class="track" id="tr-${d.id}" style="left:${d.tl}px;width:${d.tw}px">
+      <div class="fill" id="fi-${d.id}"></div>
+      <div class="handle" id="hd-${d.id}"></div>
+    </div>
+    <span class="rng" style="left:${d.tl+1}px">0</span>
+    <span class="rng" style="right:${d.w - (d.tl + d.tw) + 1}px">${d.max}</span>`;
+  wrap.appendChild(card);
+
+  const input = card.querySelector('#in-' + d.id);
+  const track = card.querySelector('#tr-' + d.id);
+  const setVal = v => {
+    v = Math.min(d.max, Math.max(0, v));
+    state[d.id] = v;
+    render();
+  };
+  input.addEventListener('change', () => {
+    const n = parseFloat(input.value);
+    if (!isNaN(n)) setVal(n);
+    input.value = fmtInput(state[d.id]);
+  });
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') input.blur(); });
+
+  const fromPointer = e => {
+    const r = track.getBoundingClientRect();
+    setVal(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * d.max);
+  };
+  track.addEventListener('pointerdown', e => {
+    track.setPointerCapture(e.pointerId);
+    fromPointer(e);
+    track.onpointermove = fromPointer;
+  });
+  track.addEventListener('pointerup', () => track.onpointermove = null);
+  track.addEventListener('pointercancel', () => track.onpointermove = null);
+});
+
+function fmtInput(v){ return String(+v.toFixed(4)); }
+
+/* ---------- model ---------- */
+function model(){
+  const s = state, rows = [];
+  let cust = 0;
+  for (let t = 1; t <= s.periods; t++){
+    cust = t === 1 ? s.launch : cust * (1 + s.growth - s.churn) + s.launch;
+    const conv = cust * s.response;
+    const rev  = conv * s.rpc;
+    const exp  = s.starting + s.fixed * t + s.variable * conv;
+    rows.push({week:t, customers:cust, revenue:rev, expenses:exp, profit:rev - exp});
+  }
+  return rows;
+}
+
+const money = v => '$' + v.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+
+/* ---------- chart ---------- */
+function renderChart(rows){
+  const x0 = 383, step = 42.75, bw = 39, y0 = 378, k = 15.5;
+  const Y = v => y0 - k * v;
+  // Mapping that reproduces the reference chart's scale: bars = customers, line = profit.
+  const barV  = c => 3.56 + 0.00368 * c;
+  const profV = p => 3.56 + 0.00038 * p;
+  let g = '';
+  g += '<text x="332" y="73" font-size="12" fill="#222">Metrics Over Time</text>';
+  g += '<circle cx="888" cy="69" r="4" fill="#6a9a4a"/><text x="896" y="73" font-size="11" fill="#333">Profit</text>';
+  g += '<circle cx="940" cy="69" r="4" fill="#3c5aa6"/><text x="947" y="73" font-size="11" fill="#333">Customers</text>';
+  for (let v = 0; v <= 14; v += 2){
+    const y = Y(v);
+    g += `<line x1="${x0}" x2="896" y1="${y}" y2="${y}" stroke="#ebebeb" stroke-width="1"/>`;
+    g += `<line x1="376" x2="381" y1="${y}" y2="${y}" stroke="#444" stroke-width="1"/>`;
+    g += `<text x="372" y="${y + 3.5}" font-size="10" text-anchor="end" fill="#333">${v}</text>`;
+  }
+  rows.forEach((r, i) => {
+    const cx = x0 + (i + .5) * step;
+    g += `<line x1="${cx}" x2="${cx}" y1="${Y(14)}" y2="${y0}" stroke="#f0f0f0" stroke-width="1"/>`;
+  });
+  rows.forEach((r, i) => {
+    const cx = x0 + (i + .5) * step, top = Y(barV(r.customers));
+    g += `<rect x="${cx - bw/2}" y="${top}" width="${bw}" height="${y0 - top}" fill="#3c5aa6"/>`;
+    g += `<text x="${cx}" y="393" font-size="9" text-anchor="middle" fill="#333">${r.week}</text>`;
+  });
+  const pts = rows.map((r, i) => [x0 + (i + .5) * step, Y(profV(r.profit))]);
+  g += `<polyline points="${pts.map(p => p.join(',')).join(' ')}" fill="none" stroke="#6a9a4a" stroke-width="4" stroke-linejoin="round"/>`;
+  pts.forEach(([x, y]) => g += `<circle cx="${x}" cy="${y}" r="6" fill="#fff" stroke="#6a9a4a" stroke-width="3"/>`);
+  g += '<text x="640" y="422" font-size="9" text-anchor="middle" fill="#333">Period</text>';
+  document.getElementById('chart').innerHTML = g;
+}
+
+/* ---------- summary + render ---------- */
+function render(){
+  // sync inputs and sliders
+  sliderDefs.forEach(d => {
+    const v = state[d.id];
+    const input = document.getElementById('in-' + d.id);
+    if (document.activeElement !== input) input.value = fmtInput(v);
+    const frac = v / d.max;
+    const x = d.tl + frac * d.tw;
+    document.getElementById('fi-' + d.id).style.width = (frac * d.tw) + 'px';
+    document.getElementById('hd-' + d.id).style.left = (x - d.tl) + 'px';
+  });
+
+  const rows = model();
+  const last = rows[rows.length - 1];
+  const firstProfit = rows.findIndex(r => r.profit > 0);
+  document.getElementById('sumHeadline').textContent =
+    firstProfit >= 0 ? `Profitable in week #${firstProfit + 1}` : 'Not profitable in this period';
+  document.getElementById('sumWeekLabel').textContent = `At week #${last.week}:`;
+  document.getElementById('sumCust').textContent = Math.round(last.customers);
+  document.getElementById('sumRev').textContent = money(last.revenue);
+  document.getElementById('sumExp').textContent = money(last.expenses);
+  document.getElementById('sumProfit').textContent = money(last.profit);
+  document.getElementById('sumRet').textContent =
+    (state.churn > 0 ? (1 / state.churn).toFixed(2) : '∞') + ' weeks';
+  document.getElementById('sumRoi').textContent =
+    (last.expenses > 0 ? (last.profit / last.expenses * 100).toFixed(2) : '0.00') + '%';
+
+  renderChart(rows);
+}
+
+/* ---------- periods select ---------- */
+const periods = document.getElementById('periods');
+for (let i = 1; i <= 52; i++) periods.add(new Option(String(i), String(i)));
+periods.value = String(state.periods);
+periods.addEventListener('change', () => { state.periods = +periods.value; render(); });
+
+/* ---------- export / import ---------- */
+document.getElementById('btnDownload').addEventListener('click', () => {
+  const rows = model();
+  const header = 'Week,Customers,Revenue,Expenses,Profit';
+  const body = rows.map(r => [r.week, r.customers.toFixed(2), r.revenue.toFixed(2), r.expenses.toFixed(2), r.profit.toFixed(2)].join(','));
+  const blob = new Blob([[header, ...body].join('\n')], {type:'text/csv'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'campaign.csv';
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+document.getElementById('btnLoad').addEventListener('click', () => document.getElementById('fileIn').click());
+document.getElementById('fileIn').addEventListener('change', async e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  // Expects a header row of parameter names (launch, rpc, growth, response, churn, variable, fixed, starting, periods)
+  // and a first data row with the values.
+  const [head, data] = (await file.text()).trim().split(/\r?\n/).map(l => l.split(','));
+  head.forEach((h, i) => {
+    const key = h.trim();
+    const v = parseFloat(data[i]);
+    if (isNaN(v)) return;
+    if (key === 'periods') state.periods = Math.max(1, Math.min(52, Math.round(v)));
+    else if (key in state) {
+      const d = sliderDefs.find(s => s.id === key);
+      state[key] = Math.min(d ? d.max : Infinity, Math.max(0, v));
+    }
+  });
+  periods.value = String(state.periods);
+  render();
+  e.target.value = '';
+});
+
+render();
+</script>
+</body>
+</html>
