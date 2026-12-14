@@ -79,7 +79,7 @@
 <div class="select" style="top:333px;height:32px">
   <select id="lang" class="native" aria-label="Language">
     <option value="en">🇺🇸 English</option>
-    <option value="bg">🇧🇬 Български</option>
+    <option value="bg" selected>🇧🇬 Български</option>
     <option value="de">🇩🇪 Deutsch</option>
     <option value="ru">🇷🇺 Русский</option>
     <option value="es">🇪🇸 Español</option>
@@ -265,7 +265,7 @@ const T = {
   }
 };
 const LOCALE = {en:'en-US', bg:'bg-BG', de:'de-DE', ru:'ru-RU', es:'es-ES'};
-let lang = 'en';
+let lang = 'bg';
 const tr = () => T[lang];
 
 /* ---------- configuration ---------- */
